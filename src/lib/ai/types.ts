@@ -8,6 +8,8 @@ export type AssistantIntent =
   | "follow-up-answer"
   | "missing"
   | "documents"
+  | "resume"
+  | "handover"
   | "chat";
 
 export type AssistantSuggestionStatus = "pending" | "accepted" | "rejected" | "edited";

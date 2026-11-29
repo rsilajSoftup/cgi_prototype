@@ -2,52 +2,54 @@
 
 import { IncidentAssist } from "@/components/claim/incident-assist";
 import { RadioField, SelectField, TextAreaField, TextField, WhyNote } from "@/components/form/field";
+import { PrivacyHint } from "@/components/privacy/privacy-hint";
 import { StepForm } from "@/components/form/step-form";
-import { INCIDENT_TYPES, YES_NO } from "@/lib/claim/options";
+import { incidentTypeOptions, yesNoOptions } from "@/lib/claim/options";
+import { useCopy } from "@/lib/i18n/use-copy";
 
 export function IncidentStep() {
+  const { a, locale } = useCopy();
+
   return (
     <StepForm stageId="incident">
-      <WhyNote>
-        Include what happened, when it started, and how it affected you. Everyday
-        words are enough. You do not need a diagnosis.
-      </WhyNote>
+      <WhyNote>{a("whyIncident")}</WhyNote>
+      <PrivacyHint topic="health" />
       <div className="grid gap-6">
         <SelectField
           name="incidentType"
-          label="Type of illness or medical incident"
+          label={a("incidentType")}
           required
-          options={INCIDENT_TYPES}
+          options={incidentTypeOptions(locale)}
           explainKey="incidentDescription"
         />
         <TextField
           name="symptomDate"
-          label="Date symptoms started or the incident occurred"
+          label={a("symptomDate")}
           type="date"
           required
           explainKey="symptomDate"
         />
         <TextAreaField
           name="incidentDescription"
-          label="Description of the illness or incident"
+          label={a("incidentDescription")}
           required
-          placeholder="For example: I had a high fever and a sore throat, and I visited a clinic the next day."
-          hint="Say what happened, where you were, and what you did next."
+          placeholder={a("incidentPlaceholder")}
+          hint={a("incidentHint")}
           explainKey="incidentDescription"
         />
         <IncidentAssist />
         <RadioField
           name="medicalAssistance"
-          label="Was medical assistance received?"
+          label={a("medicalAssistance")}
           required
-          options={YES_NO}
+          options={yesNoOptions(locale)}
           explainKey="incidentDescription"
         />
         <TextAreaField
           name="additionalIncidentInfo"
-          label="Any additional relevant information"
+          label={a("additionalIncident")}
           rows={4}
-          hint="Add anything else that might help a claims handler understand the situation."
+          hint={a("additionalIncidentHint")}
         />
       </div>
     </StepForm>

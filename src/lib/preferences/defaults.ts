@@ -6,6 +6,7 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   textSize: "md",
   contrast: "default",
   simplifiedLayout: false,
+  colorBlindFriendly: false,
   aiEnabled: true,
 };
 

@@ -2,54 +2,53 @@
 
 import { SelectField, TextField, WhyNote } from "@/components/form/field";
 import { StepForm } from "@/components/form/step-form";
-import { INSURANCE_TYPES } from "@/lib/claim/options";
+import { insuranceTypeOptions } from "@/lib/claim/options";
+import { useCopy } from "@/lib/i18n/use-copy";
 
 export function InsuranceStep() {
+  const { a, locale } = useCopy();
+
   return (
     <StepForm stageId="insurance">
-      <WhyNote>
-        Policy and date details are requested so a claim can be linked to cover
-        and to the time of the incident. This prototype does not check a real
-        policy.
-      </WhyNote>
+      <WhyNote>{a("whyInsurance")}</WhyNote>
       <div className="grid gap-6 sm:grid-cols-2">
         <TextField
           name="policyNumber"
-          label="Insurance policy number"
+          label={a("policyNumber")}
           required
           autoComplete="off"
-          placeholder="For example, HC-FI-12345"
-          hint="Use a fictional policy number."
+          placeholder={a("policyPlaceholder")}
+          hint={a("policyHint")}
           explainKey="policyNumber"
         />
         <SelectField
           name="insuranceType"
-          label="Insurance type"
+          label={a("insuranceType")}
           required
-          options={INSURANCE_TYPES}
+          options={insuranceTypeOptions(locale)}
           explainKey="insuranceType"
         />
         <TextField
           name="claimDate"
-          label="Claim date"
+          label={a("claimDate")}
           type="date"
           required
-          hint="The date you are making this demonstration claim."
+          hint={a("claimDateHint")}
           explainKey="claimDate"
         />
         <TextField
           name="incidentDate"
-          label="Date the illness or medical incident occurred"
+          label={a("incidentDateField")}
           type="date"
           required
           explainKey="incidentDate"
         />
         <TextField
           name="treatmentCountry"
-          label="Country where the treatment took place"
+          label={a("treatmentCountry")}
           required
           className="sm:col-span-2"
-          placeholder="For example, Finland"
+          placeholder={a("countryPlaceholder")}
           explainKey="treatmentCountry"
         />
       </div>

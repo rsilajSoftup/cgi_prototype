@@ -15,25 +15,37 @@ import {
   useClaimFormContext,
 } from "@/components/providers/claim-form-provider";
 import {
-  DOCUMENT_TYPES,
-  EXPENSE_TYPES,
-  INCIDENT_TYPES,
-  INSURANCE_TYPES,
-  RELATIONSHIPS,
-  TREATMENT_TYPES,
-  TREATMENT_URGENCY,
-  optionLabel,
+  currencyOptions,
+  documentTypeCopy,
+  expenseTypeOptions,
+  incidentTypeOptions,
+  insuranceTypeOptions,
+  localizedOptionLabel,
+  relationshipOptions,
+  treatmentTypeOptions,
+  treatmentUrgencyOptions,
 } from "@/lib/claim/options";
 import { FORM_STAGES, type FormStageId } from "@/lib/claim/stages";
+import { formatFileSize } from "@/lib/claim/file-validation";
 import { formatTotals } from "@/lib/claim/totals";
+import { fill, stageTitle, translateError } from "@/lib/i18n/app";
+import { useCopy } from "@/lib/i18n/use-copy";
 import { stepSchemas, type ClaimDraft } from "@/lib/validation/schemas";
 
-function SummaryItem({ label, value }: { label: string; value: string }) {
+function SummaryItem({
+  label,
+  value,
+  empty,
+}: {
+  label: string;
+  value: string;
+  empty: string;
+}) {
   return (
     <div>
       <dt className="text-muted-foreground text-sm">{label}</dt>
       <dd className="text-foreground text-base font-medium whitespace-pre-wrap">
-        {value || "Not provided"}
+        {value || empty}
       </dd>
     </div>
   );
@@ -42,10 +54,12 @@ function SummaryItem({ label, value }: { label: string; value: string }) {
 function SummarySection({
   stageId,
   title,
+  editLabel,
   children,
 }: {
   stageId: FormStageId;
   title: string;
+  editLabel: string;
   children: React.ReactNode;
 }) {
   const stage = FORM_STAGES.find((item) => item.id === stageId);
@@ -59,7 +73,7 @@ function SummarySection({
             href={stage.href}
             className="text-primary focus-visible:ring-ring inline-flex min-h-11 items-center rounded-md px-2 text-sm font-medium underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:outline-none"
           >
-            Edit {stage.title.toLowerCase()}
+            {editLabel}
           </Link>
         ) : null}
       </div>
@@ -76,13 +90,19 @@ function incompleteSteps(values: ClaimDraft) {
 }
 
 export function ReviewStep() {
+  const { a, locale } = useCopy();
+  const empty = a("notProvided");
+  const item = (label: string, value: string) => (
+    <SummaryItem label={label} value={value} empty={empty} />
+  );
+  const edit = (id: FormStageId) => fill(a("editSection"), { title: stageTitle(locale, id) });
   const { getValues, setValue, setError, clearErrors, watch, formState } =
     useFormContext<ClaimDraft>();
-  const { submission, setSubmission, markVisited } = useClaimFormContext();
+  const { submission, setSubmission, markVisited, deleteSaved } = useClaimFormContext();
   const { suggestions, approvedNotes } = useAssistant();
   const [missing, setMissing] = useState<FormStageId[]>([]);
   const values = watch();
-  const pendingSuggestions = suggestions.filter((item) => item.status === "pending");
+  const pendingSuggestions = suggestions.filter((entry) => entry.status === "pending");
   const declarationError = formState.errors.declarationAccepted;
 
   if (submission) {
@@ -92,19 +112,18 @@ export function ReviewStep() {
           role="status"
           className="bg-secondary text-secondary-foreground rounded-lg px-4 py-3 text-base leading-relaxed"
         >
-          The demonstration claim has been recorded in this prototype. No insurer
-          received it, and no payment will be made.
+          {a("submittedStatus")}
         </p>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <SummaryItem label="Claim reference" value={submission.reference} />
-          <SummaryItem label="Submitted" value={submission.submittedOn} />
+          {item(a("claimReference"), submission.reference)}
+          {item(a("submitted"), submission.submittedOn)}
         </dl>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
           <Button asChild variant="outline" size="xl">
-            <Link href="/">Back to home</Link>
+            <Link href="/">{a("backHome")}</Link>
           </Button>
           <Button asChild size="xl">
-            <Link href="/track">Track this demonstration claim</Link>
+            <Link href="/track">{a("trackThis")}</Link>
           </Button>
         </div>
       </div>
@@ -131,24 +150,29 @@ export function ReviewStep() {
       reference: createClaimReference(),
       submittedOn: formatSubmittedOn(),
     });
+    deleteSaved();
+  }
+
+  function yesNo(value: string) {
+    if (value === "yes") return a("yes");
+    if (value === "no") return a("no");
+    return "";
   }
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-8">
-      <WhyNote>
-        Review everything below. You can edit a section and come back. Confirming
-        only stores this demonstration in the browser.
-      </WhyNote>
+      <WhyNote>{a("whyReview")}</WhyNote>
+      <p className="text-muted-foreground text-sm leading-relaxed">{a("youCanEditAnswer")}</p>
       {missing.length > 0 ? (
         <div role="alert" className="border-destructive text-destructive rounded-lg border px-4 py-3 text-sm">
-          <p className="font-medium">Some sections still need information:</p>
+          <p className="font-medium">{a("missingSections")}</p>
           <ul className="mt-2 list-disc pl-5">
             {missing.map((id) => {
-              const stage = FORM_STAGES.find((item) => item.id === id);
+              const stage = FORM_STAGES.find((entry) => entry.id === id);
               return (
                 <li key={id}>
                   <Link href={stage?.href ?? "/"} className="underline">
-                    {stage?.title}
+                    {stageTitle(locale, id)}
                   </Link>
                 </li>
               );
@@ -157,143 +181,146 @@ export function ReviewStep() {
         </div>
       ) : null}
 
-      <SummarySection stageId="insurance" title="Claim information">
-        <SummaryItem label="Policy number" value={values.policyNumber} />
-        <SummaryItem
-          label="Insurance type"
-          value={optionLabel(INSURANCE_TYPES, values.insuranceType)}
-        />
-        <SummaryItem label="Claim date" value={values.claimDate} />
-        <SummaryItem label="Incident date" value={values.incidentDate} />
-        <SummaryItem label="Treatment country" value={values.treatmentCountry} />
+      <SummarySection stageId="insurance" title={a("reviewInsurance")} editLabel={edit("insurance")}>
+        {item(a("labelPolicy"), values.policyNumber)}
+        {item(
+          a("insuranceType"),
+          localizedOptionLabel(locale, insuranceTypeOptions(locale), values.insuranceType),
+        )}
+        {item(a("claimDate"), values.claimDate)}
+        {item(a("incidentDateField"), values.incidentDate)}
+        {item(a("treatmentCountry"), values.treatmentCountry)}
       </SummarySection>
 
-      <SummarySection stageId="claimant" title="Claimant information">
-        <SummaryItem label="Name" value={`${values.firstName} ${values.lastName}`.trim()} />
-        <SummaryItem label="Date of birth" value={values.dateOfBirth} />
-        <SummaryItem label="Email" value={values.email} />
-        <SummaryItem label="Phone" value={values.phone} />
-        <SummaryItem
-          label="Address"
-          value={[values.address, values.postalCode, values.city].filter(Boolean).join(", ")}
-        />
-        <SummaryItem
-          label="Relationship"
-          value={optionLabel(RELATIONSHIPS, values.relationship)}
-        />
+      <SummarySection stageId="claimant" title={a("reviewClaimant")} editLabel={edit("claimant")}>
+        {item(a("labelName"), `${values.firstName} ${values.lastName}`.trim())}
+        {item(a("dateOfBirth"), values.dateOfBirth)}
+        {item(a("email"), values.email)}
+        {item(a("phone"), values.phone)}
+        {item(
+          a("address"),
+          [values.address, values.postalCode, values.city].filter(Boolean).join(", "),
+        )}
+        {item(
+          a("relationship"),
+          localizedOptionLabel(locale, relationshipOptions(locale), values.relationship),
+        )}
       </SummarySection>
 
-      <SummarySection stageId="incident" title="Illness or incident description">
-        <SummaryItem
-          label="Type"
-          value={optionLabel(INCIDENT_TYPES, values.incidentType)}
-        />
-        <SummaryItem label="Date symptoms started" value={values.symptomDate} />
-        <SummaryItem
-          label="Medical assistance received"
-          value={values.medicalAssistance === "yes" ? "Yes" : values.medicalAssistance === "no" ? "No" : ""}
-        />
+      <SummarySection stageId="incident" title={a("reviewIncident")} editLabel={edit("incident")}>
+        {item(
+          a("labelType"),
+          localizedOptionLabel(locale, incidentTypeOptions(locale), values.incidentType),
+        )}
+        {item(a("dateSymptoms"), values.symptomDate)}
+        {item(a("medicalAssistanceReceived"), yesNo(values.medicalAssistance))}
         <div className="sm:col-span-2 space-y-4">
-          <SummaryItem label="Your original answer (unchanged)" value={values.incidentDescription} />
-          {approvedNotes.length > 0 ? (
-            <SummaryItem
-              label="Extra notes you approved"
-              value={approvedNotes.join("\n")}
-            />
-          ) : null}
-          {pendingSuggestions.length > 0 ? (
-            <SummaryItem
-              label="AI suggestions not added to the claim"
-              value={pendingSuggestions.map((item) => item.text).join("\n")}
-            />
-          ) : null}
-          <SummaryItem
-            label="Additional information"
-            value={values.additionalIncidentInfo}
-          />
+          {item(a("originalAnswer"), values.incidentDescription)}
+          {approvedNotes.length > 0 ? item(a("approvedNotes"), approvedNotes.join("\n")) : null}
+          {pendingSuggestions.length > 0
+            ? item(
+                a("pendingSuggestions"),
+                pendingSuggestions.map((entry) => entry.text).join("\n"),
+              )
+            : null}
+          {item(a("additionalInfo"), values.additionalIncidentInfo)}
         </div>
       </SummarySection>
 
-      <SummarySection stageId="treatment" title="Medical treatment">
+      <SummarySection stageId="treatment" title={a("reviewTreatment")} editLabel={edit("treatment")}>
         {values.treatments.map((treatment, index) => (
           <div key={`treatment-${index}`} className="sm:col-span-2 grid gap-4 sm:grid-cols-2">
-            <SummaryItem
-              label={`Provider ${index + 1}`}
-              value={treatment.providerName}
-            />
-            <SummaryItem
-              label="Location"
-              value={[treatment.location, treatment.country].filter(Boolean).join(", ")}
-            />
-            <SummaryItem label="Date" value={treatment.date} />
-            <SummaryItem
-              label="Type"
-              value={optionLabel(TREATMENT_TYPES, treatment.type)}
-            />
-            <SummaryItem
-              label="Urgency"
-              value={optionLabel(TREATMENT_URGENCY, treatment.urgency)}
-            />
-            <SummaryItem label="Details" value={treatment.details} />
+            {item(fill(a("labelProvider"), { n: index + 1 }), treatment.providerName)}
+            {item(
+              a("labelLocation"),
+              [treatment.location, treatment.country].filter(Boolean).join(", "),
+            )}
+            {item(a("labelDate"), treatment.date)}
+            {item(
+              a("labelType"),
+              localizedOptionLabel(locale, treatmentTypeOptions(locale), treatment.type),
+            )}
+            {item(
+              a("treatmentUrgency"),
+              localizedOptionLabel(locale, treatmentUrgencyOptions(locale), treatment.urgency),
+            )}
+            {item(a("labelDetails"), treatment.details)}
           </div>
         ))}
       </SummarySection>
 
-      <SummarySection stageId="expenses" title="Medical expenses">
+      <SummarySection stageId="expenses" title={a("reviewExpenses")} editLabel={edit("expenses")}>
         {values.expenses.map((expense, index) => (
           <div key={`expense-${index}`} className="sm:col-span-2 grid gap-4 sm:grid-cols-2">
-            <SummaryItem
-              label={`Expense ${index + 1}`}
-              value={optionLabel(EXPENSE_TYPES, expense.type)}
-            />
-            <SummaryItem label="Date" value={expense.date} />
-            <SummaryItem label="Description" value={expense.description} />
-            <SummaryItem
-              label="Amount"
-              value={`${expense.amount} ${expense.currency}`.trim()}
-            />
-            <SummaryItem
-              label="Already paid"
-              value={expense.paid === "yes" ? "Yes" : expense.paid === "no" ? "No" : ""}
-            />
+            {item(
+              fill(a("expenseN"), { n: index + 1 }),
+              localizedOptionLabel(locale, expenseTypeOptions(locale), expense.type),
+            )}
+            {item(a("labelDate"), expense.date)}
+            {item(a("labelDescription"), expense.description)}
+            {item(
+              a("amount"),
+              `${expense.amount} ${localizedOptionLabel(locale, currencyOptions(locale), expense.currency)}`.trim(),
+            )}
+            {item(a("labelAlreadyPaid"), yesNo(expense.paid))}
           </div>
         ))}
-        <SummaryItem label="Total claimed amount" value={formatTotals(values.expenses)} />
+        {item(a("totalClaimed"), formatTotals(values.expenses, locale))}
       </SummarySection>
 
-      <SummarySection stageId="documents" title="Document checklist">
+      <SummarySection stageId="documents" title={a("reviewDocuments")} editLabel={edit("documents")}>
         {values.documents.map((document) => {
-          const meta = DOCUMENT_TYPES.find((item) => item.id === document.id);
+          const meta = documentTypeCopy(locale, document.id);
           const status =
             document.status === "available"
               ? document.fileName
-                ? `Available — ${document.fileName}`
-                : "Available — no file selected"
+                ? fill(a("docStatusAvailableFile"), { file: document.fileName })
+                : a("docStatusAvailableEmpty")
               : document.status === "later"
-                ? "Will be added later"
+                ? a("docStatusLater")
                 : document.status === "unavailable"
-                  ? "Unavailable"
-                  : "Not chosen";
+                  ? a("docStatusUnavailable")
+                  : document.status === "notApplicable"
+                    ? a("docStatusNotApplicable")
+                    : a("docStatusNone");
           return (
-            <SummaryItem
-              key={document.id}
-              label={meta?.label ?? document.id}
-              value={status}
-            />
+            <div key={document.id} className="sm:col-span-2 grid gap-2">
+              {item(meta.label, status)}
+              {document.status === "available" && document.fileName
+                ? item(
+                    a("docFileType"),
+                    `${document.fileType || "—"} · ${a("docFileSize")}: ${formatFileSize(document.fileSize)}`,
+                  )
+                : null}
+              {document.status === "unavailable" && document.unavailableNote
+                ? item(
+                    a("docUnavailableNote"),
+                    fill(a("docStatusUnavailableNote"), { note: document.unavailableNote }),
+                  )
+                : null}
+            </div>
           );
         })}
       </SummarySection>
 
-      <SummarySection stageId="reimbursement" title="Reimbursement details">
-        <SummaryItem label="Account holder" value={values.accountHolder} />
-        <SummaryItem label="IBAN" value={values.iban} />
-        <SummaryItem label="BIC/SWIFT" value={values.bic} />
-        <SummaryItem label="Bank country" value={values.bankCountry} />
+      <SummarySection
+        stageId="reimbursement"
+        title={a("reviewReimbursement")}
+        editLabel={edit("reimbursement")}
+      >
+        {item(a("accountHolder"), values.accountHolder)}
+        {item(a("iban"), values.iban)}
+        {item(a("bic"), values.bic)}
+        {item(a("bankCountry"), values.bankCountry)}
       </SummarySection>
 
       <div className="space-y-3">
-        <label className="flex items-start gap-3 rounded-lg border px-4 py-3 text-base leading-relaxed">
+        <label
+          htmlFor="declaration-accepted"
+          className="flex items-start gap-3 rounded-lg border px-4 py-3 text-base leading-relaxed"
+        >
           <Checkbox
+            id="declaration-accepted"
             className="mt-1 size-5"
             checked={values.declarationAccepted}
             onCheckedChange={(checked) =>
@@ -305,14 +332,13 @@ export function ReviewStep() {
             aria-invalid={declarationError ? true : undefined}
           />
           <span>
-            I have reviewed this demonstration information and confirm it is
-            fictional example data, not a real insurance claim.{" "}
-            <span className="text-muted-foreground">(required)</span>
+            {a("declaration")}{" "}
+            <span className="text-muted-foreground">{a("required")}</span>
           </span>
         </label>
         {declarationError ? (
           <p role="alert" className="text-destructive text-sm">
-            {declarationError.message}
+            {translateError(locale, declarationError.message)}
           </p>
         ) : null}
       </div>
@@ -321,11 +347,11 @@ export function ReviewStep() {
         <Button asChild variant="outline" size="xl">
           <Link href="/claim/reimbursement">
             <ArrowLeft data-icon="inline-start" />
-            Back to Reimbursement
+            {fill(a("backTo"), { title: stageTitle(locale, "reimbursement") })}
           </Link>
         </Button>
         <Button type="submit" size="xl">
-          Confirm and submit demonstration claim
+          {a("confirmSubmit")}
         </Button>
       </div>
     </form>

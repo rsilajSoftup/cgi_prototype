@@ -37,6 +37,7 @@ export function SuggestionCard({ suggestion }: { suggestion: AssistantSuggestion
           onChange={(event) => setDraft(event.target.value)}
           rows={3}
           className="text-base"
+          aria-label={copy("editSuggestion")}
         />
       ) : (
         <p className="text-sm leading-relaxed">{suggestion.text}</p>

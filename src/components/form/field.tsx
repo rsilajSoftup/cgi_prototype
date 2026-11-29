@@ -4,9 +4,12 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { get, useFormContext, type FieldError } from "react-hook-form";
 
 import { ExplainThis } from "@/components/claim/explain-this";
+import { NeedHelpToggle } from "@/components/claim/need-help-toggle";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { translateError } from "@/lib/i18n/app";
+import { useCopy } from "@/lib/i18n/use-copy";
 import { cn } from "@/lib/utils";
 import type { ClaimDraft } from "@/lib/validation/schemas";
 
@@ -22,6 +25,7 @@ type CommonProps = {
   hint?: string;
   why?: string;
   explainKey?: string;
+  helpId?: string;
   className?: string;
 };
 
@@ -32,10 +36,12 @@ function FieldShell({
   hint,
   why,
   explainKey,
+  helpId,
   error,
   className,
   children,
 }: Omit<CommonProps, "name"> & { id: string; error?: FieldError; children: ReactNode }) {
+  const { a, locale } = useCopy();
   const hintId = hint || why ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
 
@@ -45,12 +51,15 @@ function FieldShell({
         <Label htmlFor={id} className="text-foreground text-base font-medium">
           {label}
           {required ? (
-            <span className="text-muted-foreground font-normal"> (required)</span>
+            <span className="text-muted-foreground font-normal"> {a("required")}</span>
           ) : (
-            <span className="text-muted-foreground font-normal"> (optional)</span>
+            <span className="text-muted-foreground font-normal"> {a("optional")}</span>
           )}
         </Label>
-        {explainKey ? <ExplainThis fieldId={explainKey} /> : null}
+        <div className="flex flex-wrap items-center gap-2">
+          {explainKey ? <ExplainThis fieldId={explainKey} /> : null}
+          {helpId ? <NeedHelpToggle fieldId={helpId} /> : null}
+        </div>
       </div>
       {hint || why ? (
         <p id={hintId} className="text-muted-foreground text-sm leading-relaxed">
@@ -60,8 +69,8 @@ function FieldShell({
       ) : null}
       {children}
       {error ? (
-        <p id={errorId} role="alert" className="text-destructive text-sm">
-          {error.message}
+        <p id={errorId} className="text-destructive text-sm">
+          {translateError(locale, error.message)}
         </p>
       ) : null}
     </div>
@@ -92,7 +101,7 @@ export function TextField({
   const errorId = error ? `${id}-error` : undefined;
 
   return (
-    <FieldShell id={id} error={error} {...props}>
+    <FieldShell id={id} error={error} {...props} helpId={props.helpId ?? name}>
       <Input
         id={id}
         type={type}
@@ -100,6 +109,7 @@ export function TextField({
         placeholder={placeholder}
         inputMode={inputMode}
         aria-invalid={error ? true : undefined}
+        aria-required={props.required ? true : undefined}
         aria-describedby={describedBy(hintId, errorId)}
         className={controlClass}
         {...register(name as never)}
@@ -121,12 +131,13 @@ export function TextAreaField({
   const errorId = error ? `${id}-error` : undefined;
 
   return (
-    <FieldShell id={id} error={error} {...props}>
+    <FieldShell id={id} error={error} {...props} helpId={props.helpId ?? name}>
       <Textarea
         id={id}
         rows={rows}
         placeholder={placeholder}
         aria-invalid={error ? true : undefined}
+        aria-required={props.required ? true : undefined}
         aria-describedby={describedBy(hintId, errorId)}
         className="min-h-32 w-full text-base"
         {...register(name as never)}
@@ -138,9 +149,10 @@ export function TextAreaField({
 export function SelectField({
   name,
   options,
-  placeholder = "Select an option",
+  placeholder,
   ...props
 }: CommonProps & { options: readonly FieldOption[]; placeholder?: string }) {
+  const { a } = useCopy();
   const { register, formState } = useFormContext<ClaimDraft>();
   const error = get(formState.errors, name) as FieldError | undefined;
   const id = name.replaceAll(".", "-");
@@ -148,15 +160,16 @@ export function SelectField({
   const errorId = error ? `${id}-error` : undefined;
 
   return (
-    <FieldShell id={id} error={error} {...props}>
+    <FieldShell id={id} error={error} {...props} helpId={props.helpId ?? name}>
       <select
         id={id}
         aria-invalid={error ? true : undefined}
+        aria-required={props.required ? true : undefined}
         aria-describedby={describedBy(hintId, errorId)}
         className={cn(controlClass, "bg-background")}
         {...register(name as never)}
       >
-        <option value="">{placeholder}</option>
+        <option value="">{placeholder ?? a("selectOption")}</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -172,6 +185,7 @@ export function RadioField({
   options,
   ...props
 }: CommonProps & { options: readonly FieldOption[] }) {
+  const { a, locale } = useCopy();
   const { register, formState } = useFormContext<ClaimDraft>();
   const error = get(formState.errors, name) as FieldError | undefined;
   const id = name.replaceAll(".", "-");
@@ -184,16 +198,20 @@ export function RadioField({
       className={cn("space-y-2", props.className)}
       aria-describedby={describedBy(hintId, errorId)}
       aria-invalid={error ? true : undefined}
+      aria-required={props.required ? true : undefined}
     >
       <legend className="text-foreground text-base font-medium">
         {props.label}
-        {props.required ? (
-          <span className="text-muted-foreground font-normal"> (required)</span>
-        ) : (
-          <span className="text-muted-foreground font-normal"> (optional)</span>
-        )}
+          {props.required ? (
+            <span className="text-muted-foreground font-normal"> {a("required")}</span>
+          ) : (
+            <span className="text-muted-foreground font-normal"> {a("optional")}</span>
+          )}
       </legend>
-      {props.explainKey ? <ExplainThis fieldId={props.explainKey} /> : null}
+      <div className="flex flex-wrap items-center gap-2">
+        {props.explainKey ? <ExplainThis fieldId={props.explainKey} /> : null}
+        <NeedHelpToggle fieldId={props.helpId ?? name} />
+      </div>
       {props.hint || props.why ? (
         <p id={hintId} className="text-muted-foreground text-sm leading-relaxed">
           {props.hint}
@@ -217,8 +235,8 @@ export function RadioField({
         ))}
       </div>
       {error ? (
-        <p id={errorId} role="alert" className="text-destructive text-sm">
-          {error.message}
+        <p id={errorId} className="text-destructive text-sm">
+          {translateError(locale, error.message)}
         </p>
       ) : null}
     </fieldset>

@@ -61,7 +61,7 @@
   --secondary: oklch(0.94 0.012 200);
   --secondary-foreground: oklch(0.3 0.04 230);
   --muted: oklch(0.945 0.01 90);
-  --muted-foreground: oklch(0.4 0.025 240);
+  --muted-foreground: oklch(0.32 0.03 240);
   --accent: oklch(0.94 0.02 200);
   --accent-foreground: oklch(0.3 0.04 230);
   --destructive: oklch(0.5 0.18 25);
@@ -86,14 +86,31 @@
 
 html[data-contrast="high"] {
   --background: oklch(1 0 0);
-  --foreground: oklch(0.12 0 0);
+  --foreground: oklch(0.1 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.12 0 0);
-  --primary: oklch(0.28 0.08 220);
+  --card-foreground: oklch(0.1 0 0);
+  --primary: oklch(0.22 0.09 250);
   --primary-foreground: oklch(1 0 0);
-  --muted-foreground: oklch(0.22 0 0);
-  --border: oklch(0.2 0 0);
-  --ring: oklch(0.2 0.08 220);
+  --secondary: oklch(0.94 0 0);
+  --secondary-foreground: oklch(0.1 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.18 0 0);
+  --accent: oklch(0.93 0 0);
+  --accent-foreground: oklch(0.1 0 0);
+  --destructive: oklch(0.4 0.16 25);
+  --border: oklch(0.15 0 0);
+  --input: oklch(0.15 0 0);
+  --ring: oklch(0.15 0.08 250);
+}
+
+html[data-color-blind="true"] [data-step-state="current"] {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+html[data-color-blind="true"] [data-step-state="complete"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 html[data-text-size="lg"] {
@@ -118,7 +135,7 @@ html[data-simplified="true"] .simplified-hide {
   }
 
   body {
-    @apply bg-background text-foreground text-base leading-relaxed;
+    @apply bg-background text-foreground text-base leading-relaxed overflow-x-clip;
   }
 
   :focus-visible {

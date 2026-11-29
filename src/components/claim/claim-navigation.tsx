@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useClaimFormContext } from "@/components/providers/claim-form-provider";
 import { Button } from "@/components/ui/button";
 import type { ClaimStageId } from "@/lib/claim/stages";
+import { useCopy } from "@/lib/i18n/use-copy";
 
 type ClaimNavigationProps = {
   currentStageId: ClaimStageId;
@@ -13,6 +14,7 @@ type ClaimNavigationProps = {
 
 export function ClaimNavigation({ currentStageId }: ClaimNavigationProps) {
   const { resetClaim } = useClaimFormContext();
+  const { a } = useCopy();
 
   if (currentStageId !== "track") {
     return null;
@@ -23,12 +25,12 @@ export function ClaimNavigation({ currentStageId }: ClaimNavigationProps) {
       <Button asChild variant="outline" size="xl">
         <Link href="/">
           <ArrowLeft data-icon="inline-start" />
-          Back to home
+          {a("backHome")}
         </Link>
       </Button>
       <Button asChild size="xl">
         <Link href="/claim/insurance" onClick={() => resetClaim()}>
-          Start another demonstration claim
+          {a("startAnother")}
         </Link>
       </Button>
     </div>

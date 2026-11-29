@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · Health Claim Service",
   },
   description:
-    "Demonstration prototype of an accessible digital health insurance claim journey. Not a real insurance service.",
+    "University prototype of an accessible digital health insurance claim journey. Fictional data only.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <AssistantProvider>
               <SkipLink />
               <SiteHeader />
-              <main id="main-content" className="flex-1">
+              <main id="main-content" className="flex-1 pb-24 md:pb-0">
                 {children}
               </main>
               <SiteFooter />

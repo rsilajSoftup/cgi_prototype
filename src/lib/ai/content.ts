@@ -6,21 +6,21 @@ const E = {
   policyNumber: {
     en: {
       meaning: "This is the number on your insurance policy documents.",
-      why: "It helps match a claim to the right policy in a real service.",
-      example: "For example: HC-FI-12345. Use a fictional number here.",
-      short: "The number printed on the policy. Use a made-up example.",
+      why: "It helps match a claim to the right policy.",
+      example: "For example: HC-FI-12345.",
+      short: "The number printed on the policy.",
     },
     fi: {
       meaning: "Tämä on vakuutuskirjassa oleva numero.",
       why: "Sillä hakemus voidaan yhdistää oikeaan vakuutukseen.",
-      example: "Esimerkki: HC-FI-12345. Käytä tässä keksittyä numeroa.",
-      short: "Vakuutuskirjan numero. Käytä keksittyä esimerkkiä.",
+      example: "Esimerkki: HC-FI-12345.",
+      short: "Vakuutuskirjassa oleva numero.",
     },
     sv: {
       meaning: "Det här är numret på försäkringsbrevet.",
       why: "Det hjälper att koppla ansökan till rätt försäkring.",
-      example: "Till exempel: HC-FI-12345. Använd ett påhittat nummer här.",
-      short: "Numret på försäkringsbrevet. Använd ett påhittat exempel.",
+      example: "Till exempel: HC-FI-12345.",
+      short: "Numret på försäkringsbrevet.",
     },
   },
   insuranceType: {
@@ -45,22 +45,22 @@ const E = {
   },
   claimDate: {
     en: {
-      meaning: "The date you are making this demonstration claim.",
-      why: "A real service uses this as the date the claim was opened.",
+      meaning: "The date you are making this claim.",
+      why: "This is recorded as the date the claim was opened.",
       example: "Today's date, for example 20 November 2026.",
-      short: "The date you send this demonstration claim.",
+      short: "The date you send this claim.",
     },
     fi: {
-      meaning: "Päivä, jona teet tämän harjoitushakemuksen.",
-      why: "Oikeassa palvelussa se on hakemuksen avauspäivä.",
+      meaning: "Päivä, jona teet tämän hakemuksen.",
+      why: "Se merkitään hakemuksen avauspäiväksi.",
       example: "Esimerkiksi tämä päivä, 20.11.2026.",
-      short: "Päivä, jona lähetät harjoitushakemuksen.",
+      short: "Päivä, jona lähetät hakemuksen.",
     },
     sv: {
-      meaning: "Datumet då du gör den här demonstrationsansökan.",
-      why: "I en riktig tjänst är det dagen då ärendet öppnas.",
+      meaning: "Datumet då du gör den här ansökan.",
+      why: "Det registreras som dagen då ärendet öppnas.",
       example: "Till exempel dagens datum, 20 november 2026.",
-      short: "Datumet då du skickar demonstrationsansökan.",
+      short: "Datumet då du skickar ansökan.",
     },
   },
   incidentDate: {
@@ -86,7 +86,7 @@ const E = {
   treatmentCountry: {
     en: {
       meaning: "The country where you received care.",
-      why: "Care abroad can follow different rules in a real policy.",
+      why: "Care abroad can follow different rules.",
       example: "Finland, Sweden, or another country where treatment took place.",
       short: "Country where you received care.",
     },
@@ -98,7 +98,7 @@ const E = {
     },
     sv: {
       meaning: "Landet där du fick vård.",
-      why: "Vård utomlands kan följa andra regler i en riktig försäkring.",
+      why: "Vård utomlands kan följa andra regler.",
       example: "Finland, Sverige eller ett annat land där vården gavs.",
       short: "Landet där du fick vård.",
     },
@@ -146,64 +146,64 @@ const E = {
   iban: {
     en: {
       meaning: "The international number of a bank account.",
-      why: "In a real service it would be used to pay a benefit. Here it is fictional.",
-      example: "FI21 1234 5600 0007 85 — use invented digits only.",
-      short: "A fictional bank account number for the demonstration.",
+      why: "It is used to pay a benefit if the claim is approved.",
+      example: "For example: FI21 1234 5600 0007 85.",
+      short: "The international number of a bank account.",
     },
     fi: {
       meaning: "Pankkitilin kansainvälinen numero.",
-      why: "Oikeassa palvelussa sillä maksettaisiin korvaus. Tässä se on keksitty.",
-      example: "FI21 1234 5600 0007 85 — käytä vain keksittyjä numeroita.",
-      short: "Keksitty tilinumero tätä harjoitusta varten.",
+      why: "Sillä maksetaan korvaus, jos hakemus hyväksytään.",
+      example: "Esimerkki: FI21 1234 5600 0007 85.",
+      short: "Pankkitilin kansainvälinen numero.",
     },
     sv: {
       meaning: "Det internationella numret för ett bankkonto.",
-      why: "I en riktig tjänst skulle ersättning betalas hit. Här är det påhittat.",
-      example: "FI21 1234 5600 0007 85 — använd bara påhittade siffror.",
-      short: "Ett påhittat kontonummer för demonstrationen.",
+      why: "Ersättning betalas hit om ansökan godkänns.",
+      example: "Till exempel: FI21 1234 5600 0007 85.",
+      short: "Det internationella numret för ett bankkonto.",
     },
   },
   documents: {
     en: {
-      meaning: "A list of example files that might support a claim.",
-      why: "Real requirements depend on the situation. Nothing here is mandatory by a real policy.",
-      example: "You can mark a file as available, add later, or unavailable.",
-      short: "Example files only. You choose available, later, or unavailable.",
+      meaning: "A list of files that might support a claim.",
+      why: "Requirements depend on the situation.",
+      example: "Choose available, add later, unavailable, or not applicable.",
+      short: "Choose a status for each document. Files stay in this browser.",
     },
     fi: {
-      meaning: "Esimerkkilista tiedostoista, jotka voivat tukea hakemusta.",
-      why: "Oikeat vaatimukset riippuvat tilanteesta. Mikään ei ole pakollinen oikean vakuutuksen perusteella.",
-      example: "Voit merkitä tiedoston saatavilla, lisään myöhemmin tai ei ole.",
-      short: "Vain esimerkkejä. Valitse saatavilla, myöhemmin tai ei ole.",
+      meaning: "Lista tiedostoista, jotka voivat tukea hakemusta.",
+      why: "Vaatimukset riippuvat tilanteesta.",
+      example: "Valitse saatavilla, lisään myöhemmin, ei ole tai ei koske.",
+      short: "Valitse tila jokaiselle liitteelle. Tiedostot jäävät selaimeen.",
     },
     sv: {
-      meaning: "En exempelista på filer som kan stödja en ansökan.",
-      why: "Riktiga krav beror på situationen. Inget är obligatoriskt enligt en riktig försäkring.",
-      example: "Du kan markera en fil som tillgänglig, läggs till senare eller saknas.",
-      short: "Bara exempel. Välj tillgänglig, senare eller saknas.",
+      meaning: "En lista på filer som kan stödja en ansökan.",
+      why: "Kraven beror på situationen.",
+      example: "Välj tillgänglig, lägg till senare, saknas eller inte tillämpligt.",
+      short: "Välj status för varje dokument. Filerna stannar i webbläsaren.",
     },
   },
 } satisfies Record<string, Record<Locale, Explanation>>;
 
 const fallback: Explanation = {
-  meaning: "This field collects information for the demonstration claim.",
-  why: "It helps practise a clear digital claim. It is not used to decide cover.",
-  example: "Use short, fictional details.",
-  short: "A demonstration field. Use short, fictional details.",
+  meaning: "This field collects information for the claim.",
+  why: "It helps a claims handler understand your situation.",
+  example: "Use short, clear details.",
+  short: "Enter a short, clear answer.",
 };
 
 const fallbackFi: Explanation = {
-  meaning: "Tähän kerätään tietoja harjoitushakemusta varten.",
-  why: "Se auttaa harjoittelemaan selkeää digitaalista hakemusta. Sillä ei päätetä korvauksesta.",
-  example: "Käytä lyhyitä, keksittyjä tietoja.",
-  short: "Harjoituskenttä. Käytä lyhyitä, keksittyjä tietoja.",
+  meaning: "Tähän kerätään tietoja hakemusta varten.",
+  why: "Se auttaa käsittelijää ymmärtämään tilanteesi.",
+  example: "Käytä lyhyitä, selkeitä tietoja.",
+  short: "Kirjoita lyhyt, selkeä vastaus.",
 };
 
 const fallbackSv: Explanation = {
-  meaning: "Det här fältet samlar uppgifter för demonstrationsansökan.",
-  why: "Det hjälper att öva en tydlig digital ansökan. Det avgör inte ersättning.",
-  example: "Använd korta, påhittade uppgifter.",
-  short: "Ett demonstrationsfält. Använd korta, påhittade uppgifter.",
+  meaning: "Det här fältet samlar uppgifter för ansökan.",
+  why: "Det hjälper en handläggare att förstå din situation.",
+  example: "Använd korta, tydliga uppgifter.",
+  short: "Ange ett kort, tydligt svar.",
 };
 
 export function getExplanation(fieldId: string, locale: Locale): Explanation {
@@ -216,14 +216,14 @@ export function getExplanation(fieldId: string, locale: Locale): Explanation {
 
 export const stageHints: Record<string, Record<Locale, string>> = {
   insurance: {
-    en: "This step asks which policy the demonstration claim belongs to, and when and where care took place.",
-    fi: "Tässä vaiheessa kysytään, mihin vakuutukseen harjoitushakemus liittyy sekä milloin ja missä hoito annettiin.",
+    en: "This step asks which policy the claim belongs to, and when and where care took place.",
+    fi: "Tässä vaiheessa kysytään, mihin vakuutukseen hakemus liittyy sekä milloin ja missä hoito annettiin.",
     sv: "Det här steget frågar vilken försäkring ansökan gäller samt när och var vården gavs.",
   },
   claimant: {
-    en: "This step asks who is making the claim and how they could be contacted. Use invented details.",
-    fi: "Tässä kysytään, kuka tekee hakemuksen ja miten häneen voisi ottaa yhteyttä. Käytä keksittyjä tietoja.",
-    sv: "Här frågas vem som gör ansökan och hur personen kan nås. Använd påhittade uppgifter.",
+    en: "This step asks who is making the claim and how they could be contacted.",
+    fi: "Tässä kysytään, kuka tekee hakemuksen ja miten häneen voisi ottaa yhteyttä.",
+    sv: "Här frågas vem som gör ansökan och hur personen kan nås.",
   },
   incident: {
     en: "Describe what happened in everyday words. You can ask me follow-up questions one at a time.",
@@ -241,14 +241,14 @@ export const stageHints: Record<string, Record<Locale, string>> = {
     sv: "Lista belopp du betalat eller fakturerats. Totalsumman är bara en summa, inte ersättning.",
   },
   documents: {
-    en: "Choose a status for each example file. Nothing is required by a real policy.",
-    fi: "Valitse tila jokaiselle esimerkkitiedostolle. Mikään ei ole pakollinen oikean vakuutuksen perusteella.",
-    sv: "Välj status för varje exempelfil. Inget är obligatoriskt enligt en riktig försäkring.",
+    en: "Choose a status for each document.",
+    fi: "Valitse tila jokaiselle liitteelle.",
+    sv: "Välj status för varje dokument.",
   },
   reimbursement: {
-    en: "Bank details are fictional here. No payment is made.",
-    fi: "Pankkitiedot ovat tässä keksittyjä. Maksua ei tehdä.",
-    sv: "Bankuppgifterna är påhittade här. Ingen utbetalning görs.",
+    en: "Enter the account where a benefit should be paid if the claim is approved.",
+    fi: "Anna tili, jolle korvaus maksetaan, jos hakemus hyväksytään.",
+    sv: "Ange kontot dit ersättning ska betalas om ansökan godkänns.",
   },
   review: {
     en: "Check your answers. AI suggestions appear only if you accepted them.",
@@ -357,7 +357,7 @@ export const followUps: Record<
 };
 
 export const laterUnavailable = {
-  en: '"Add later" means you will attach a file in a future step of a real service. "Unavailable" means you do not have that file. Neither option is judged here.',
-  fi: '"Lisään myöhemmin" tarkoittaa, että liittäisit tiedoston myöhemmin. "Ei ole" tarkoittaa, ettei tiedostoa ole. Kumpaakaan ei arvioida tässä.',
-  sv: '"Lägg till senare" betyder att du skulle bifoga filen senare. "Saknas" betyder att du inte har filen. Ingen av dem bedöms här.',
+  en: '"Add later" keeps that status in the summary. "Unavailable" and "Not applicable" are also valid. You can continue without every file. Files are never verified here.',
+  fi: '"Lisään myöhemmin" säilyy yhteenvedossa. "Ei ole" ja "Ei koske" käyvät myös. Voit jatkaa ilman jokaista tiedostoa. Tiedostoja ei varmenneta.',
+  sv: '"Lägg till senare" sparas i sammanfattningen. "Saknas" och "Inte tillämpligt" går också bra. Du kan fortsätta utan varje fil. Filer verifieras inte här.',
 };

@@ -8,5 +8,6 @@ export type AppPreferences = {
   textSize: TextSize;
   contrast: ContrastPreference;
   simplifiedLayout: boolean;
+  colorBlindFriendly: boolean;
   aiEnabled: boolean;
 };

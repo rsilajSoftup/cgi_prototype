@@ -9,8 +9,8 @@ export default function TrackPage() {
   return (
     <JourneyShell
       currentStageId="track"
-      heading="Track your demonstration claim"
-      summary="Status updates are simulated. If you have just confirmed a demonstration claim, its reference appears below. Otherwise this page shows fictional sample data."
+      heading="Track your claim"
+      summary="See the current status of your claim and a simple timeline of what happens next."
       showNavigation
     >
       <TrackDetails />

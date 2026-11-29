@@ -12,9 +12,10 @@ import { getSpeechRecognition, speechLocale } from "@/lib/speech";
 type VoiceTranscriptProps = {
   onAccept: (text: string) => void;
   label?: string;
+  compact?: boolean;
 };
 
-export function VoiceTranscript({ onAccept, label }: VoiceTranscriptProps) {
+export function VoiceTranscript({ onAccept, label, compact = false }: VoiceTranscriptProps) {
   const { preferences } = usePreferences();
   const copy = (key: Parameters<typeof t>[1]) => t(preferences.locale, key);
   const [listening, setListening] = useState(false);
@@ -54,12 +55,14 @@ export function VoiceTranscript({ onAccept, label }: VoiceTranscriptProps) {
       <Button
         type="button"
         variant={listening ? "secondary" : "outline"}
-        size="xl"
+        size={compact ? "icon-lg" : "xl"}
+        className={compact ? "min-h-11 min-w-11" : undefined}
         aria-pressed={listening}
+        aria-label={listening ? copy("stopVoice") : label ?? copy("voice")}
         onClick={listening ? stop : start}
       >
         {listening ? <MicOff data-icon="inline-start" /> : <Mic data-icon="inline-start" />}
-        {listening ? copy("stopVoice") : label ?? copy("voice")}
+        {compact ? null : listening ? copy("stopVoice") : label ?? copy("voice")}
       </Button>
       {unsupported ? (
         <p className="text-muted-foreground text-sm" role="note">
@@ -79,6 +82,7 @@ export function VoiceTranscript({ onAccept, label }: VoiceTranscriptProps) {
             onChange={(event) => setTranscript(event.target.value)}
             rows={3}
             className="text-base"
+            aria-label={copy("transcriptReview")}
           />
           <div className="flex flex-wrap gap-2">
             <Button

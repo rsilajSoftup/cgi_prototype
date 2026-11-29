@@ -16,8 +16,15 @@ export function AssistantDock() {
   return (
     <>
       {!open ? (
-        <div className="fixed right-3 bottom-3 z-30 lg:hidden">
-          <Button type="button" size="xl" onClick={() => setOpen(true)}>
+        <div className="fixed right-4 bottom-4 z-40 pb-[env(safe-area-inset-bottom)] md:hidden">
+          <Button
+            type="button"
+            size="xl"
+            className="shadow-lg"
+            aria-expanded={open}
+            aria-controls="assistant-panel"
+            onClick={() => setOpen(true)}
+          >
             <MessageCircleQuestion data-icon="inline-start" />
             {copy("openAssistant")}
           </Button>
@@ -38,12 +45,15 @@ export function AssistantHeaderButton() {
       type="button"
       variant={open ? "secondary" : "outline"}
       size="xl"
+      className="max-md:min-w-11 max-md:px-3"
       aria-expanded={open}
-      aria-controls="assistant-heading"
+      aria-controls="assistant-panel"
       onClick={() => setOpen(!open)}
     >
       <MessageCircleQuestion data-icon="inline-start" />
-      {open ? copy("closeAssistant") : copy("openAssistant")}
+      <span className="max-md:sr-only">
+        {open ? copy("closeAssistant") : copy("openAssistant")}
+      </span>
     </Button>
   );
 }

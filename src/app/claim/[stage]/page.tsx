@@ -83,7 +83,7 @@ async function ClaimStageContent({
 function JourneyStageFallback() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-      <p className="text-muted-foreground">Loading this claim stage…</p>
+        <p className="text-muted-foreground">Loading…</p>
     </div>
   );
 }

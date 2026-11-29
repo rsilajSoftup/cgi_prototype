@@ -30,7 +30,7 @@ export const FORM_STAGES: ClaimStage[] = [
     title: "Insurance",
     heading: "Claim and insurance information",
     summary:
-      "These details help match the demonstration claim to a fictional policy and to the time and place of treatment.",
+      "These details help match the claim to a policy and to the time and place of treatment.",
   },
   {
     id: "claimant",
@@ -39,7 +39,7 @@ export const FORM_STAGES: ClaimStage[] = [
     title: "Claimant",
     heading: "Claimant information",
     summary:
-      "Contact details are requested so a claims handler could, in a real service, reach the person making the claim. Use fictional information only.",
+      "Contact details are requested so a claims handler can reach the person making the claim.",
   },
   {
     id: "incident",
@@ -66,7 +66,7 @@ export const FORM_STAGES: ClaimStage[] = [
     title: "Expenses",
     heading: "Medical expenses",
     summary:
-      "Enter the amounts you paid or were billed. The total is a simple sum of your entries. This prototype does not calculate insurance compensation.",
+      "Enter the amounts you paid or were billed. The total is a simple sum of your entries.",
   },
   {
     id: "documents",
@@ -75,7 +75,7 @@ export const FORM_STAGES: ClaimStage[] = [
     title: "Documents",
     heading: "Supporting documents",
     summary:
-      "Document needs depend on the situation. Nothing here is required because of a real insurance policy. Choose a status for each example type.",
+      "This checklist is illustrative. Actual needs depend on the policy and the claim. Choose a status for each item.",
   },
   {
     id: "reimbursement",
@@ -84,7 +84,7 @@ export const FORM_STAGES: ClaimStage[] = [
     title: "Reimbursement",
     heading: "Reimbursement details",
     summary:
-      "In a real service, bank details would be used to pay a benefit. Here they are fictional demonstration data only. No payment is made.",
+      "Bank details are used to pay a benefit if the claim is approved.",
   },
   {
     id: "review",
@@ -93,7 +93,7 @@ export const FORM_STAGES: ClaimStage[] = [
     title: "Review",
     heading: "Review and declaration",
     summary:
-      "Check your answers. You can return to any previous step to edit them. Nothing is sent to an insurer.",
+      "Check your answers. You can return to any previous step to edit them.",
   },
 ];
 
@@ -104,7 +104,7 @@ export const TRACK_STAGE: ClaimStage = {
   title: "Track the claim",
   heading: "Track your claim",
   summary:
-    "See a simulated status after you submit the demonstration claim.",
+    "See the current status of your claim and a simple timeline of what happens next.",
 };
 
 export const CLAIM_STAGES: ClaimStage[] = [...FORM_STAGES, TRACK_STAGE];

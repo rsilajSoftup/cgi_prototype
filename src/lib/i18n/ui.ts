@@ -14,6 +14,13 @@ export const ui = {
     contrastHigh: "High contrast",
     simplified: "Simplified layout",
     simplifiedHelp: "Shorter messages and one instruction at a time.",
+    colorBlind: "Colour-blind-friendly presentation",
+    colorBlindHelp:
+      "Uses outlines, underlines and text labels as well as colour, for example on claim steps.",
+    resetSettings: "Reset accessibility settings",
+    closeSettings: "Close accessibility settings",
+    settingsNoDisclose:
+      "These options change how the service looks and reads. You do not need to say why you use them.",
     aiAssistant: "AI assistant",
     openAssistant: "Open AI assistant",
     closeAssistant: "Close assistant",
@@ -33,6 +40,9 @@ export const ui = {
     suggestedDescribe: "Help me describe what happened",
     suggestedMissing: "What might still be missing?",
     suggestedDocuments: "Explain the documents",
+    suggestedResume: "Where did I leave off?",
+    suggestedHandover: "How does human help work?",
+    getHumanHelp: "Get human help",
     askPlaceholder: "Ask a question",
     send: "Send",
     listen: "Listen",
@@ -57,7 +67,13 @@ export const ui = {
     saveEdit: "Save edit",
     cancel: "Close settings",
     disclaimer:
-      "Simulated assistant. No medical or insurance decision. Review everything yourself.",
+      "Simulated assistant. Answers may be incomplete or incorrect. No medical or insurance decision. Review everything yourself.",
+    aiLimitsTitle: "What this assistant can and cannot do",
+    aiCanHelp:
+      "It can explain a question, help you describe what happened, point to missing details, and explain handover. It asks one follow-up at a time.",
+    aiCannot:
+      "It cannot diagnose illness, give medical advice, decide cover, estimate payment, assess fraud, invent legal requirements, or submit a claim or handover.",
+    youRemainResponsible: "You remain responsible for reviewing and confirming your answers.",
   },
   fi: {
     accessibility: "Saavutettavuus",
@@ -72,6 +88,13 @@ export const ui = {
     contrastHigh: "Suuri kontrasti",
     simplified: "Yksinkertainen näkymä",
     simplifiedHelp: "Lyhyemmät viestit ja yksi ohje kerrallaan.",
+    colorBlind: "Värisokeille sopiva näkymä",
+    colorBlindHelp:
+      "Käyttää reunaviivoja, alleviivauksia ja tekstimerkintöjä värin lisäksi, esimerkiksi hakemuksen vaiheissa.",
+    resetSettings: "Palauta saavutettavuusasetukset",
+    closeSettings: "Sulje saavutettavuusasetukset",
+    settingsNoDisclose:
+      "Nämä valinnat muuttavat palvelun ulkoasua ja luettavuutta. Sinun ei tarvitse kertoa, miksi käytät niitä.",
     aiAssistant: "Tekoälyavustaja",
     openAssistant: "Avaa tekoälyavustaja",
     closeAssistant: "Sulje avustaja",
@@ -91,6 +114,9 @@ export const ui = {
     suggestedDescribe: "Auta kuvaamaan, mitä tapahtui",
     suggestedMissing: "Mitä voi vielä puuttua?",
     suggestedDocuments: "Selitä liitteet",
+    suggestedResume: "Mihin jäin?",
+    suggestedHandover: "Miten ihmisen apu toimii?",
+    getHumanHelp: "Pyydä ihmisen apua",
     askPlaceholder: "Kirjoita kysymys",
     send: "Lähetä",
     listen: "Kuuntele",
@@ -115,7 +141,13 @@ export const ui = {
     saveEdit: "Tallenna muutos",
     cancel: "Sulje asetukset",
     disclaimer:
-      "Simuloitu avustaja. Ei lääketieteellistä tai vakuutuspäätöstä. Tarkista tiedot itse.",
+      "Simuloitu avustaja. Vastaukset voivat olla vajaita tai virheellisiä. Ei lääketieteellistä tai vakuutuspäätöstä. Tarkista tiedot itse.",
+    aiLimitsTitle: "Mitä avustaja voi ja ei voi tehdä",
+    aiCanHelp:
+      "Se voi selittää kysymyksen, auttaa kuvaamaan tapahtunutta, näyttää puuttuvia tietoja ja selittää luovutuksen. Se esittää yhden jatkokysymyksen kerrallaan.",
+    aiCannot:
+      "Se ei voi tehdä diagnoosia, antaa lääketieteellistä neuvontaa, päättää korvauksesta, arvioida maksua, arvioida väärinkäytöstä, keksiä lakisääteisiä vaatimuksia eikä lähettää hakemusta tai luovutusta.",
+    youRemainResponsible: "Sinä tarkistat ja vahvistat vastauksesi.",
   },
   sv: {
     accessibility: "Tillgänglighet",
@@ -130,6 +162,13 @@ export const ui = {
     contrastHigh: "Hög kontrast",
     simplified: "Förenklad vy",
     simplifiedHelp: "Kortare meddelanden och en instruktion i taget.",
+    colorBlind: "Färgblindsanpassad visning",
+    colorBlindHelp:
+      "Använder konturer, understrykning och textetiketter utöver färg, till exempel i ansökningsstegen.",
+    resetSettings: "Återställ tillgänglighetsinställningar",
+    closeSettings: "Stäng tillgänglighetsinställningar",
+    settingsNoDisclose:
+      "De här valen ändrar hur tjänsten ser ut och läses. Du behöver inte uppge varför du använder dem.",
     aiAssistant: "AI-assistent",
     openAssistant: "Öppna AI-assistenten",
     closeAssistant: "Stäng assistenten",
@@ -149,6 +188,9 @@ export const ui = {
     suggestedDescribe: "Hjälp mig beskriva vad som hände",
     suggestedMissing: "Vad kan fortfarande saknas?",
     suggestedDocuments: "Förklara dokumenten",
+    suggestedResume: "Var slutade jag?",
+    suggestedHandover: "Hur fungerar mänsklig hjälp?",
+    getHumanHelp: "Be om mänsklig hjälp",
     askPlaceholder: "Skriv en fråga",
     send: "Skicka",
     listen: "Lyssna",
@@ -173,10 +215,18 @@ export const ui = {
     saveEdit: "Spara redigering",
     cancel: "Stäng inställningar",
     disclaimer:
-      "Simulerad assistent. Inget medicinskt eller försäkringsbeslut. Kontrollera uppgifterna själv.",
+      "Simulerad assistent. Svaren kan vara ofullständiga eller felaktiga. Inget medicinskt eller försäkringsbeslut. Kontrollera uppgifterna själv.",
+    aiLimitsTitle: "Vad assistenten kan och inte kan göra",
+    aiCanHelp:
+      "Den kan förklara en fråga, hjälpa dig beskriva händelsen, peka på saknade uppgifter och förklara överlämning. Den ställer en följdfråga i taget.",
+    aiCannot:
+      "Den kan inte ställa diagnos, ge medicinska råd, besluta om ersättning, uppskatta utbetalning, bedöma bedrägeri, hitta på lagkrav eller skicka in ansökan eller överlämning.",
+    youRemainResponsible: "Du ansvarar för att granska och bekräfta dina svar.",
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 
-export function t(locale: Locale, key: keyof (typeof ui)["en"]) {
+export type UiKey = keyof (typeof ui)["en"];
+
+export function t(locale: Locale, key: UiKey) {
   return ui[locale][key] ?? ui.en[key];
 }

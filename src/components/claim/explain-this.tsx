@@ -8,7 +8,7 @@ export function ExplainThis({ fieldId }: { fieldId: string }) {
   const { preferences } = usePreferences();
   const { send, setOpen } = useAssistant();
 
-  if (!preferences.aiEnabled) return null;
+  if (!preferences.aiEnabled || preferences.simplifiedLayout) return null;
 
   return (
     <button

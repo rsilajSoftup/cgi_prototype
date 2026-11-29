@@ -1,29 +1,25 @@
 "use client";
 
 import { SelectField, TextField, WhyNote } from "@/components/form/field";
+import { PrivacyHint } from "@/components/privacy/privacy-hint";
 import { StepForm } from "@/components/form/step-form";
-import { RELATIONSHIPS } from "@/lib/claim/options";
+import { relationshipOptions } from "@/lib/claim/options";
+import { useCopy } from "@/lib/i18n/use-copy";
 
 export function ClaimantStep() {
+  const { a, locale } = useCopy();
+
   return (
     <StepForm stageId="claimant">
-      <WhyNote>
-        Name and contact details would be used to identify the claimant and send
-        updates. Leave these as invented example details. Do not use real
-        personal data.
-      </WhyNote>
+      <WhyNote>{a("whyClaimant")}</WhyNote>
+      <PrivacyHint topic="contact" />
       <div className="grid gap-6 sm:grid-cols-2">
-        <TextField name="firstName" label="First name" required autoComplete="given-name" />
-        <TextField name="lastName" label="Last name" required autoComplete="family-name" />
-        <TextField
-          name="dateOfBirth"
-          label="Date of birth"
-          type="date"
-          required
-        />
+        <TextField name="firstName" label={a("firstName")} required autoComplete="given-name" />
+        <TextField name="lastName" label={a("lastName")} required autoComplete="family-name" />
+        <TextField name="dateOfBirth" label={a("dateOfBirth")} type="date" required />
         <TextField
           name="email"
-          label="Email address"
+          label={a("email")}
           type="email"
           required
           autoComplete="email"
@@ -31,7 +27,7 @@ export function ClaimantStep() {
         />
         <TextField
           name="phone"
-          label="Phone number"
+          label={a("phone")}
           type="tel"
           required
           autoComplete="tel"
@@ -39,24 +35,19 @@ export function ClaimantStep() {
         />
         <SelectField
           name="relationship"
-          label="Relationship to the insured person"
+          label={a("relationship")}
           required
-          options={RELATIONSHIPS}
+          options={relationshipOptions(locale)}
         />
         <TextField
           name="address"
-          label="Address"
+          label={a("address")}
           required
           autoComplete="street-address"
           className="sm:col-span-2"
         />
-        <TextField
-          name="postalCode"
-          label="Postal code"
-          required
-          autoComplete="postal-code"
-        />
-        <TextField name="city" label="City" required autoComplete="address-level2" />
+        <TextField name="postalCode" label={a("postalCode")} required autoComplete="postal-code" />
+        <TextField name="city" label={a("city")} required autoComplete="address-level2" />
       </div>
     </StepForm>
   );

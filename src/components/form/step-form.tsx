@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useFormContext, type Path } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,8 @@ import {
   getAdjacentFormStages,
   type FormStageId,
 } from "@/lib/claim/stages";
+import { fill, stageTitle } from "@/lib/i18n/app";
+import { useCopy } from "@/lib/i18n/use-copy";
 import { stepSchemas, type ClaimDraft } from "@/lib/validation/schemas";
 
 type StepFormProps = {
@@ -21,10 +23,12 @@ type StepFormProps = {
 
 export function StepForm({ stageId, children }: StepFormProps) {
   const router = useRouter();
+  const { a, locale } = useCopy();
   const { getValues, setError, clearErrors, formState } = useFormContext<ClaimDraft>();
   const { markVisited } = useClaimFormContext();
   const { previous, next } = getAdjacentFormStages(stageId);
   const hasErrors = Object.keys(formState.errors).length > 0;
+  const errorRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     markVisited(stageId);
@@ -43,9 +47,7 @@ export function StepForm({ stageId, children }: StepFormProps) {
         setError(path, { type: "zod", message: issue.message });
       }
       window.requestAnimationFrame(() => {
-        document
-          .querySelector<HTMLElement>("[aria-invalid='true'], [role='alert']")
-          ?.focus?.();
+        errorRef.current?.focus();
       });
       return;
     }
@@ -58,8 +60,13 @@ export function StepForm({ stageId, children }: StepFormProps) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-8">
       {hasErrors ? (
-        <p role="alert" className="text-destructive text-sm">
-          Some information still needs to be completed. Check the messages below.
+        <p
+          ref={errorRef}
+          tabIndex={-1}
+          role="alert"
+          className="text-destructive text-sm outline-none"
+        >
+          {a("formErrors")}
         </p>
       ) : null}
       {children}
@@ -67,16 +74,35 @@ export function StepForm({ stageId, children }: StepFormProps) {
         <Button asChild variant="outline" size="xl">
           <Link href={previous?.href ?? "/"}>
             <ArrowLeft data-icon="inline-start" />
-            {previous ? `Back to ${previous.title}` : "Back to home"}
+            {previous
+              ? fill(a("backTo"), { title: stageTitle(locale, previous.id) })
+              : a("backHome")}
           </Link>
         </Button>
         {next ? (
           <Button type="submit" size="xl">
-            Continue to {next.title}
+            {fill(a("continueTo"), { title: stageTitle(locale, next.id) })}
             <ArrowRight data-icon="inline-end" />
           </Button>
         ) : null}
       </div>
+      {next ? (
+        <div className="space-y-2">
+          <Button
+            type="button"
+            variant="ghost"
+            size="xl"
+            className="w-full sm:w-auto"
+            onClick={() => {
+              markVisited(next.id);
+              router.push(next.href);
+            }}
+          >
+            {a("continueIncomplete")}
+          </Button>
+          <p className="text-muted-foreground text-sm">{a("continueIncompleteHint")}</p>
+        </div>
+      ) : null}
     </form>
   );
 }

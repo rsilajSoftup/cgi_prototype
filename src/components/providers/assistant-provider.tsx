@@ -14,6 +14,7 @@ import { useFormContext } from "react-hook-form";
 import { usePathname } from "next/navigation";
 
 import { generateAssistantResponse } from "@/lib/ai/engine";
+import { canUseAssistant } from "@/lib/ai/opt-out";
 import { toClaimSnapshot } from "@/lib/ai/sanitize";
 import type {
   AssistantFollowUp,
@@ -76,7 +77,7 @@ export function AssistantProvider({ children }: { children: ReactNode }) {
       intent: AssistantIntent,
       options?: { fieldId?: string; userMessage?: string },
     ) => {
-      if (!preferences.aiEnabled) return;
+      if (!canUseAssistant(preferences.aiEnabled)) return;
       setOpen(true);
       const userMessage = options?.userMessage?.trim();
       if (userMessage) {

@@ -44,11 +44,14 @@ export const expenseEntrySchema = z.object({
 
 export const documentEntrySchema = z.object({
   id: z.string(),
-  status: z.enum(["available", "later", "unavailable"], {
+  status: z.enum(["available", "later", "unavailable", "notApplicable"], {
     error: "Choose a status for this document",
   }),
   fileName: z.string(),
+  fileType: z.string(),
   fileSize: z.number(),
+  unavailableNote: optionalText,
+  fileMissing: z.boolean().optional(),
 });
 
 export const claimFieldsSchema = z.object({
@@ -145,8 +148,30 @@ export const defaultDocuments = (): DocumentEntry[] =>
     id: document.id,
     status: "" as DocumentEntry["status"],
     fileName: "",
+    fileType: "",
     fileSize: 0,
+    unavailableNote: "",
+    fileMissing: false,
   }));
+
+export function mergeDocumentState(
+  saved?: Array<Partial<DocumentEntry> & { id?: string }> | null,
+): DocumentEntry[] {
+  return defaultDocuments().map((base, index) => {
+    const match = saved?.find((item) => item.id === base.id) ?? saved?.[index];
+    return {
+      ...base,
+      ...match,
+      id: base.id,
+      fileName: match?.fileName ?? "",
+      fileType: match?.fileType ?? "",
+      fileSize: typeof match?.fileSize === "number" ? match.fileSize : 0,
+      unavailableNote: match?.unavailableNote ?? "",
+      fileMissing: Boolean(match?.fileMissing),
+      status: (match?.status as DocumentEntry["status"]) || ("" as DocumentEntry["status"]),
+    };
+  });
+}
 
 export const defaultClaimValues: ClaimDraft = {
   policyNumber: "",

@@ -20,6 +20,7 @@ type PreferencesContextValue = {
   preferences: AppPreferences;
   setPreferences: (next: AppPreferences) => void;
   updatePreferences: (patch: Partial<AppPreferences>) => void;
+  resetPreferences: () => void;
 };
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
@@ -50,6 +51,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     root.dataset.textSize = preferences.textSize;
     root.dataset.contrast = preferences.contrast;
     root.dataset.simplified = preferences.simplifiedLayout ? "true" : "false";
+    root.dataset.colorBlind = preferences.colorBlindFriendly ? "true" : "false";
     try {
       localStorage.setItem(PREFERENCES_STORAGE_KEY, JSON.stringify(preferences));
     } catch {
@@ -61,9 +63,13 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     setPreferences((current) => ({ ...current, ...patch }));
   }, []);
 
+  const resetPreferences = useCallback(() => {
+    setPreferences(DEFAULT_PREFERENCES);
+  }, []);
+
   const value = useMemo(
-    () => ({ preferences, setPreferences, updatePreferences }),
-    [preferences, updatePreferences],
+    () => ({ preferences, setPreferences, updatePreferences, resetPreferences }),
+    [preferences, updatePreferences, resetPreferences],
   );
 
   return (
