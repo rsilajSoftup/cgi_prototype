@@ -32,7 +32,7 @@ The prototype shows how a calm, step-by-step digital journey can help people:
 - React Hook Form and Zod
 - Vitest, axe-core (jsdom sample), ESLint
 
-There is no database, authentication, payment system, or external AI API key.
+There is no authentication, payment system, or external AI API key. Confirmed submissions are stored in a **local SQLite file** at `data/claims.sqlite` on the machine running `npm run dev`. That file is not an insurer system.
 
 ## Installation and how to run locally
 

@@ -13,6 +13,10 @@
 # testing
 /coverage
 
+# local prototype database
+/data/*.sqlite
+/data/*.sqlite-*
+
 # next.js
 /.next/
 /out/

@@ -385,7 +385,12 @@ const app = {
     dateSymptoms: "Date symptoms started",
     declaration:
       "I have reviewed this information and confirm that it is complete and accurate to the best of my knowledge.",
-    confirmSubmit: "Confirm simulated submission",
+    confirmSubmit: "Confirm submission",
+    submitNeedsDeclaration: "Tick the box above first, then confirm. This records a simulated submission in this browser.",
+    submitPrototypeHint:
+      "This records a simulated submission in this browser. You can confirm even if some sections are still empty. No insurer is contacted.",
+    submittedIncomplete:
+      "Some sections were still empty. That is allowed in this prototype. No insurer received this claim.",
     submittedStatus:
       "A simulated submission is recorded in this browser. You can view a sample tracking timeline. No insurance company received this claim.",
     claimReference: "Claim reference",
@@ -834,7 +839,12 @@ const app = {
     dateSymptoms: "Oireiden alkamispäivä",
     declaration:
       "Olen tarkistanut nämä tiedot ja vahvistan, että ne ovat parhaan tietoni mukaan täydelliset ja oikeat.",
-    confirmSubmit: "Vahvista simuloitu lähetys",
+    confirmSubmit: "Vahvista lähetys",
+    submitNeedsDeclaration: "Rastita ensin yllä oleva ruutu ja vahvista. Tämä tallentaa simuloidun lähetyksen tähän selaimeen.",
+    submitPrototypeHint:
+      "Tämä tallentaa simuloidun lähetyksen tähän selaimeen. Voit vahvistaa, vaikka joitakin osioita olisi tyhjänä. Yhteyttä vakuutusyhtiöön ei oteta.",
+    submittedIncomplete:
+      "Joitakin osioita oli vielä tyhjänä. Se on sallittua tässä prototyypissä. Mikään vakuutusyhtiö ei vastaanottanut hakemusta.",
     submittedStatus:
       "Simuloitu lähetys on tallennettu tähän selaimeen. Voit katsoa esimerkkiaikajanan. Mikään vakuutusyhtiö ei vastaanottanut hakemusta.",
     claimReference: "Hakemuksen viite",
@@ -1283,7 +1293,12 @@ const app = {
     dateSymptoms: "Datum då besvären började",
     declaration:
       "Jag har granskat uppgifterna och bekräftar att de är fullständiga och korrekta så vitt jag vet.",
-    confirmSubmit: "Bekräfta simulerad inlämning",
+    confirmSubmit: "Bekräfta inlämning",
+    submitNeedsDeclaration: "Kryssa i rutan ovan först och bekräfta sedan. Detta sparar en simulerad inlämning i den här webbläsaren.",
+    submitPrototypeHint:
+      "Detta sparar en simulerad inlämning i den här webbläsaren. Du kan bekräfta även om vissa avsnitt är tomma. Inget försäkringsbolag kontaktas.",
+    submittedIncomplete:
+      "Vissa avsnitt var fortfarande tomma. Det är tillåtet i den här prototypen. Inget försäkringsbolag har tagit emot ansökan.",
     submittedStatus:
       "En simulerad inlämning har sparats i den här webbläsaren. Du kan visa en exempel-tidslinje. Inget försäkringsbolag har tagit emot ansökan.",
     claimReference: "Ärendenummer",

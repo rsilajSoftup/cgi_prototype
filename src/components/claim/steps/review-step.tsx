@@ -2,7 +2,7 @@
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 
 import { WhyNote } from "@/components/form/field";
@@ -105,6 +105,11 @@ export function ReviewStep() {
   const pendingSuggestions = suggestions.filter((entry) => entry.status === "pending");
   const declarationError = formState.errors.declarationAccepted;
 
+  useEffect(() => {
+    if (!submission) return;
+    document.getElementById("stage-heading")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [submission]);
+
   if (submission) {
     return (
       <div className="space-y-6">
@@ -114,6 +119,9 @@ export function ReviewStep() {
         >
           {a("submittedStatus")}
         </p>
+        {missing.length > 0 ? (
+          <p className="text-muted-foreground text-sm leading-relaxed">{a("submittedIncomplete")}</p>
+        ) : null}
         <dl className="grid gap-4 sm:grid-cols-2">
           {item(a("claimReference"), submission.reference)}
           {item(a("submitted"), submission.submittedOn)}
@@ -130,7 +138,7 @@ export function ReviewStep() {
     );
   }
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const current = getValues();
     const unfinished = incompleteSteps(current);
@@ -140,16 +148,30 @@ export function ReviewStep() {
         type: "manual",
         message: "Tick the box to confirm you have reviewed the information",
       });
-    } else {
-      clearErrors("declarationAccepted");
+      window.requestAnimationFrame(() => {
+        document.getElementById("review-submit-errors")?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+        document.getElementById("declaration-accepted")?.focus();
+      });
+      return;
     }
-    if (unfinished.length > 0 || !current.declarationAccepted) return;
+    clearErrors("declarationAccepted");
 
     markVisited("review");
-    setSubmission({
+    const submission = {
       reference: createClaimReference(),
       submittedOn: formatSubmittedOn(),
+    };
+    void fetch("/api/claims", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...submission, values: current }),
+    }).catch(() => {
+      /* Browser confirmation still completes if local SQLite is unavailable. */
     });
+    setSubmission(submission);
     deleteSaved();
   }
 
@@ -343,16 +365,27 @@ export function ReviewStep() {
         ) : null}
       </div>
 
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-        <Button asChild variant="outline" size="xl">
-          <Link href="/claim/reimbursement">
-            <ArrowLeft data-icon="inline-start" />
-            {fill(a("backTo"), { title: stageTitle(locale, "reimbursement") })}
-          </Link>
-        </Button>
-        <Button type="submit" size="xl">
-          {a("confirmSubmit")}
-        </Button>
+      <div className="space-y-3">
+        {declarationError ? (
+          <p id="review-submit-errors" role="alert" className="text-destructive text-sm">
+            {a("submitNeedsDeclaration")}
+          </p>
+        ) : (
+          <p id="review-submit-errors" className="text-muted-foreground text-sm leading-relaxed">
+            {a("submitPrototypeHint")}
+          </p>
+        )}
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+          <Button asChild variant="outline" size="xl">
+            <Link href="/claim/reimbursement">
+              <ArrowLeft data-icon="inline-start" />
+              {fill(a("backTo"), { title: stageTitle(locale, "reimbursement") })}
+            </Link>
+          </Button>
+          <Button type="submit" size="xl">
+            {a("confirmSubmit")}
+          </Button>
+        </div>
       </div>
     </form>
   );
