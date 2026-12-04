@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
+import { useEffect } from "react";
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
 
 import { RadioField, SelectField, TextField, WhyNote } from "@/components/form/field";
@@ -26,6 +27,20 @@ function ExpenseTotal() {
   );
 }
 
+function PrefillExpenseDate() {
+  const { getValues, setValue, watch } = useFormContext<ClaimDraft>();
+  const incidentDate = watch("incidentDate");
+  const treatmentDate = watch("treatments.0.date");
+
+  useEffect(() => {
+    if (getValues("expenses.0.date")) return;
+    const source = treatmentDate || incidentDate;
+    if (source) setValue("expenses.0.date", source, { shouldDirty: false });
+  }, [getValues, incidentDate, setValue, treatmentDate]);
+
+  return null;
+}
+
 export function ExpensesStep() {
   const { a, locale } = useCopy();
   const { control } = useFormContext<ClaimDraft>();
@@ -33,6 +48,7 @@ export function ExpensesStep() {
 
   return (
     <StepForm stageId="expenses">
+      <PrefillExpenseDate />
       <WhyNote>{a("whyExpenses")}</WhyNote>
       <div className="space-y-8">
         {fields.map((field, index) => (
@@ -55,6 +71,7 @@ export function ExpensesStep() {
                 label={a("expenseDate")}
                 type="date"
                 required
+                hint={index === 0 ? a("datePrefillHint") : undefined}
               />
               <TextField
                 name={`expenses.${index}.description`}

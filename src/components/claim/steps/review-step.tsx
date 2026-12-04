@@ -234,7 +234,9 @@ export function ReviewStep() {
           a("labelType"),
           localizedOptionLabel(locale, incidentTypeOptions(locale), values.incidentType),
         )}
-        {item(a("dateSymptoms"), values.symptomDate)}
+        {values.symptomDate && values.symptomDate !== values.incidentDate
+          ? item(a("dateSymptoms"), values.symptomDate)
+          : null}
         {item(a("medicalAssistanceReceived"), yesNo(values.medicalAssistance))}
         <div className="sm:col-span-2 space-y-4">
           {item(a("originalAnswer"), values.incidentDescription)}

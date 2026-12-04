@@ -239,8 +239,12 @@ const app = {
     policyPlaceholder: "For example, HC-FI-12345",
     insuranceType: "Insurance type",
     claimDate: "Claim date",
-    claimDateHint: "The date you are making this claim.",
+    claimDateHint: "The date you are making this claim. Today is filled in for you; change it if needed.",
     incidentDateField: "Date the illness or medical incident occurred",
+    incidentDateAlready:
+      "You already entered this date in the Insurance step. Change it there if it is wrong. It is not asked again here.",
+    datePrefillHint:
+      "Copied from the incident date. Change it only if this was a different day.",
     treatmentCountry: "Country where the treatment took place",
     countryPlaceholder: "For example, Finland",
 
@@ -694,8 +698,12 @@ const app = {
     policyPlaceholder: "Esimerkiksi HC-FI-12345",
     insuranceType: "Vakuutustyyppi",
     claimDate: "Hakemuksen päivämäärä",
-    claimDateHint: "Päivä, jona teet tämän hakemuksen.",
+    claimDateHint: "Päivä, jona teet tämän hakemuksen. Tänään on valmiina; vaihda, jos tarvitaan.",
     incidentDateField: "Päivä, jona sairaus tai lääketieteellinen tapahtuma alkoi",
+    incidentDateAlready:
+      "Annoit tämän päivämäärän jo Vakuutus-vaiheessa. Muuta se siellä, jos se on väärin. Sitä ei kysytä uudelleen tässä.",
+    datePrefillHint:
+      "Kopioitu tapahtuman päivämäärästä. Muuta vain, jos tämä oli eri päivänä.",
     treatmentCountry: "Maa, jossa hoito annettiin",
     countryPlaceholder: "Esimerkiksi Suomi",
 
@@ -1148,8 +1156,12 @@ const app = {
     policyPlaceholder: "Till exempel HC-FI-12345",
     insuranceType: "Försäkringstyp",
     claimDate: "Ansökningsdatum",
-    claimDateHint: "Datumet då du gör den här ansökan.",
+    claimDateHint: "Datumet då du gör den här ansökan. Dagens datum är ifyllt; ändra det vid behov.",
     incidentDateField: "Datum då sjukdomen eller den medicinska händelsen inträffade",
+    incidentDateAlready:
+      "Du angav det här datumet redan i steget Försäkring. Ändra det där om det är fel. Det frågas inte igen här.",
+    datePrefillHint:
+      "Kopierat från händelsedatumet. Ändra det bara om detta var en annan dag.",
     treatmentCountry: "Land där vården gavs",
     countryPlaceholder: "Till exempel Finland",
 

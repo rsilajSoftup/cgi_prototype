@@ -234,7 +234,6 @@ export const stepSchemas = {
   }),
   incident: claimFieldsSchema.pick({
     incidentType: true,
-    symptomDate: true,
     incidentDescription: true,
     medicalAssistance: true,
     additionalIncidentInfo: true,

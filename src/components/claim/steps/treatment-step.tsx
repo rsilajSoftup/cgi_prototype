@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
+import { useEffect } from "react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 
 import { SelectField, TextAreaField, TextField, WhyNote } from "@/components/form/field";
@@ -11,6 +12,23 @@ import { fill } from "@/lib/i18n/app";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { emptyTreatment, type ClaimDraft } from "@/lib/validation/schemas";
 
+function PrefillTreatmentFromIncident() {
+  const { getValues, setValue, watch } = useFormContext<ClaimDraft>();
+  const incidentDate = watch("incidentDate");
+  const country = watch("treatmentCountry");
+
+  useEffect(() => {
+    if (incidentDate && !getValues("treatments.0.date")) {
+      setValue("treatments.0.date", incidentDate, { shouldDirty: false });
+    }
+    if (country && !getValues("treatments.0.country")) {
+      setValue("treatments.0.country", country, { shouldDirty: false });
+    }
+  }, [country, getValues, incidentDate, setValue]);
+
+  return null;
+}
+
 export function TreatmentStep() {
   const { a, locale } = useCopy();
   const { control } = useFormContext<ClaimDraft>();
@@ -18,6 +36,7 @@ export function TreatmentStep() {
 
   return (
     <StepForm stageId="treatment">
+      <PrefillTreatmentFromIncident />
       <WhyNote>{a("whyTreatment")}</WhyNote>
       <div className="space-y-8">
         {fields.map((field, index) => (
@@ -51,6 +70,7 @@ export function TreatmentStep() {
                 label={a("treatmentDate")}
                 type="date"
                 required
+                hint={index === 0 ? a("datePrefillHint") : undefined}
               />
               <SelectField
                 name={`treatments.${index}.type`}
