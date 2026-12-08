@@ -70,7 +70,6 @@ export function TreatmentStep() {
                 label={a("treatmentDate")}
                 type="date"
                 required
-                hint={index === 0 ? a("datePrefillHint") : undefined}
               />
               <SelectField
                 name={`treatments.${index}.type`}

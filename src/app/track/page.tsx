@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { TrackDetails } from "@/components/claim/track-details";
 import { JourneyShell } from "@/components/claim/journey-shell";
 
@@ -13,7 +15,9 @@ export default function TrackPage() {
       summary="See the current status of your claim and a simple timeline of what happens next."
       showNavigation
     >
-      <TrackDetails />
+      <Suspense fallback={null}>
+        <TrackDetails />
+      </Suspense>
     </JourneyShell>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+
 import { Badge } from "@/components/ui/badge";
 import { useClaimFormContext } from "@/components/providers/claim-form-provider";
 import { SAMPLE_CLAIM } from "@/lib/data/sample-claim";
@@ -12,6 +14,8 @@ import type { ClaimDraft } from "@/lib/validation/schemas";
 
 export function TrackDetails() {
   const { a, locale } = useCopy();
+  const searchParams = useSearchParams();
+  const justSubmitted = searchParams.get("submitted") === "1";
   const { submission } = useClaimFormContext();
   const { getValues } = useFormContext<ClaimDraft>();
   const values = getValues();
@@ -43,6 +47,14 @@ export function TrackDetails() {
 
   return (
     <div className="space-y-8">
+      {justSubmitted ? (
+        <p
+          role="status"
+          className="bg-secondary text-secondary-foreground rounded-lg px-4 py-3 text-base font-medium leading-relaxed"
+        >
+          {a("claimSubmittedSuccess")}
+        </p>
+      ) : null}
       <p className="text-muted-foreground text-sm leading-relaxed">
         {usingSubmission ? a("trackUsingYours") : a("trackSample")}
       </p>

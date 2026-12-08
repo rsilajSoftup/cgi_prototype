@@ -71,7 +71,6 @@ export function ExpensesStep() {
                 label={a("expenseDate")}
                 type="date"
                 required
-                hint={index === 0 ? a("datePrefillHint") : undefined}
               />
               <TextField
                 name={`expenses.${index}.description`}

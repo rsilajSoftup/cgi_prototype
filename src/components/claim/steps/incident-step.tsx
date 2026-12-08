@@ -11,9 +11,8 @@ import { incidentTypeOptions, yesNoOptions } from "@/lib/claim/options";
 import { useCopy } from "@/lib/i18n/use-copy";
 import type { ClaimDraft } from "@/lib/validation/schemas";
 
-function ReuseIncidentDate() {
-  const { a } = useCopy();
-  const { getValues, setValue, watch } = useFormContext<ClaimDraft>();
+function SyncIncidentDate() {
+  const { setValue, watch } = useFormContext<ClaimDraft>();
   const incidentDate = watch("incidentDate");
 
   useEffect(() => {
@@ -22,15 +21,7 @@ function ReuseIncidentDate() {
     }
   }, [incidentDate, setValue]);
 
-  const shown = incidentDate || getValues("incidentDate");
-  if (!shown) return null;
-
-  return (
-    <p className="text-muted-foreground text-sm leading-relaxed">
-      {a("incidentDateField")}: <span className="text-foreground font-medium">{shown}</span>.{" "}
-      {a("incidentDateAlready")}
-    </p>
-  );
+  return null;
 }
 
 export function IncidentStep() {
@@ -48,7 +39,7 @@ export function IncidentStep() {
           options={incidentTypeOptions(locale)}
           explainKey="incidentDescription"
         />
-        <ReuseIncidentDate />
+        <SyncIncidentDate />
         <TextAreaField
           name="incidentDescription"
           label={a("incidentDescription")}

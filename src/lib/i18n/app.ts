@@ -239,12 +239,8 @@ const app = {
     policyPlaceholder: "For example, HC-FI-12345",
     insuranceType: "Insurance type",
     claimDate: "Claim date",
-    claimDateHint: "The date you are making this claim. Today is filled in for you; change it if needed.",
+    claimDateHint: "The date you are making this claim.",
     incidentDateField: "Date the illness or medical incident occurred",
-    incidentDateAlready:
-      "You already entered this date in the Insurance step. Change it there if it is wrong. It is not asked again here.",
-    datePrefillHint:
-      "Copied from the incident date. Change it only if this was a different day.",
     treatmentCountry: "Country where the treatment took place",
     countryPlaceholder: "For example, Finland",
 
@@ -397,6 +393,7 @@ const app = {
       "Some sections were still empty. That is allowed in this prototype. No insurer received this claim.",
     submittedStatus:
       "A simulated submission is recorded in this browser. You can view a sample tracking timeline. No insurance company received this claim.",
+    claimSubmittedSuccess: "Claim submitted successfully",
     claimReference: "Claim reference",
     submitted: "Submitted",
     trackThis: "Track this claim",
@@ -698,12 +695,8 @@ const app = {
     policyPlaceholder: "Esimerkiksi HC-FI-12345",
     insuranceType: "Vakuutustyyppi",
     claimDate: "Hakemuksen päivämäärä",
-    claimDateHint: "Päivä, jona teet tämän hakemuksen. Tänään on valmiina; vaihda, jos tarvitaan.",
+    claimDateHint: "Päivä, jona teet tämän hakemuksen.",
     incidentDateField: "Päivä, jona sairaus tai lääketieteellinen tapahtuma alkoi",
-    incidentDateAlready:
-      "Annoit tämän päivämäärän jo Vakuutus-vaiheessa. Muuta se siellä, jos se on väärin. Sitä ei kysytä uudelleen tässä.",
-    datePrefillHint:
-      "Kopioitu tapahtuman päivämäärästä. Muuta vain, jos tämä oli eri päivänä.",
     treatmentCountry: "Maa, jossa hoito annettiin",
     countryPlaceholder: "Esimerkiksi Suomi",
 
@@ -855,6 +848,7 @@ const app = {
       "Joitakin osioita oli vielä tyhjänä. Se on sallittua tässä prototyypissä. Mikään vakuutusyhtiö ei vastaanottanut hakemusta.",
     submittedStatus:
       "Simuloitu lähetys on tallennettu tähän selaimeen. Voit katsoa esimerkkiaikajanan. Mikään vakuutusyhtiö ei vastaanottanut hakemusta.",
+    claimSubmittedSuccess: "Hakemus lähetetty onnistuneesti",
     claimReference: "Hakemuksen viite",
     submitted: "Lähetetty",
     trackThis: "Seuraa tätä hakemusta",
@@ -1156,12 +1150,8 @@ const app = {
     policyPlaceholder: "Till exempel HC-FI-12345",
     insuranceType: "Försäkringstyp",
     claimDate: "Ansökningsdatum",
-    claimDateHint: "Datumet då du gör den här ansökan. Dagens datum är ifyllt; ändra det vid behov.",
+    claimDateHint: "Datumet då du gör den här ansökan.",
     incidentDateField: "Datum då sjukdomen eller den medicinska händelsen inträffade",
-    incidentDateAlready:
-      "Du angav det här datumet redan i steget Försäkring. Ändra det där om det är fel. Det frågas inte igen här.",
-    datePrefillHint:
-      "Kopierat från händelsedatumet. Ändra det bara om detta var en annan dag.",
     treatmentCountry: "Land där vården gavs",
     countryPlaceholder: "Till exempel Finland",
 
@@ -1313,6 +1303,7 @@ const app = {
       "Vissa avsnitt var fortfarande tomma. Det är tillåtet i den här prototypen. Inget försäkringsbolag har tagit emot ansökan.",
     submittedStatus:
       "En simulerad inlämning har sparats i den här webbläsaren. Du kan visa en exempel-tidslinje. Inget försäkringsbolag har tagit emot ansökan.",
+    claimSubmittedSuccess: "Ansökan har skickats",
     claimReference: "Ärendenummer",
     submitted: "Skickad",
     trackThis: "Följ den här ansökan",

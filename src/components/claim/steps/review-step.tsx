@@ -2,7 +2,8 @@
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useFormContext } from "react-hook-form";
 
 import { WhyNote } from "@/components/form/field";
@@ -90,6 +91,7 @@ function incompleteSteps(values: ClaimDraft) {
 }
 
 export function ReviewStep() {
+  const router = useRouter();
   const { a, locale } = useCopy();
   const empty = a("notProvided");
   const item = (label: string, value: string) => (
@@ -104,11 +106,6 @@ export function ReviewStep() {
   const values = watch();
   const pendingSuggestions = suggestions.filter((entry) => entry.status === "pending");
   const declarationError = formState.errors.declarationAccepted;
-
-  useEffect(() => {
-    if (!submission) return;
-    document.getElementById("stage-heading")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [submission]);
 
   if (submission) {
     return (
@@ -173,6 +170,7 @@ export function ReviewStep() {
     });
     setSubmission(submission);
     deleteSaved();
+    router.push("/track?submitted=1");
   }
 
   function yesNo(value: string) {

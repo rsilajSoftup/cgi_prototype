@@ -206,14 +206,14 @@ export function AssistantProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!preferences.aiEnabled) welcomed.current = false;
-  }, [preferences.aiEnabled]);
-
-  useEffect(() => {
     if (!open || !preferences.aiEnabled || welcomed.current) return;
+    if (messages.some((item) => item.role === "assistant")) {
+      welcomed.current = true;
+      return;
+    }
     welcomed.current = true;
     void send("welcome");
-  }, [open, preferences.aiEnabled, send]);
+  }, [messages, open, preferences.aiEnabled, send]);
 
   const value = useMemo(
     () => ({
