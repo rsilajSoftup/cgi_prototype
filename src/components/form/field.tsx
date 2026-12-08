@@ -23,6 +23,8 @@ type CommonProps = {
   label: string;
   required?: boolean;
   hint?: string;
+  /** Keep a blank hint line so a neighbouring control stays aligned. */
+  hintSpacer?: boolean;
   why?: string;
   explainKey?: string;
   helpId?: string;
@@ -34,6 +36,7 @@ function FieldShell({
   label,
   required,
   hint,
+  hintSpacer,
   why,
   explainKey,
   helpId,
@@ -48,13 +51,15 @@ function FieldShell({
   return (
     <div className={cn("space-y-2", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Label htmlFor={id} className="text-foreground text-base font-medium">
+        <Label
+          htmlFor={id}
+          className="text-foreground inline text-base leading-snug font-medium"
+        >
           {label}
-          {required ? (
-            <span className="text-muted-foreground font-normal"> {a("required")}</span>
-          ) : (
-            <span className="text-muted-foreground font-normal"> {a("optional")}</span>
-          )}
+          {"\u00A0"}
+          <span className="text-muted-foreground font-normal whitespace-nowrap">
+            {required ? a("required") : a("optional")}
+          </span>
         </Label>
         <div className="flex flex-wrap items-center gap-2">
           {explainKey ? <ExplainThis fieldId={explainKey} /> : null}
@@ -65,6 +70,10 @@ function FieldShell({
         <p id={hintId} className="text-muted-foreground text-sm leading-relaxed">
           {hint}
           {why ? ` ${why}` : null}
+        </p>
+      ) : hintSpacer ? (
+        <p className="text-sm leading-relaxed" aria-hidden="true">
+          &nbsp;
         </p>
       ) : null}
       {children}
@@ -200,13 +209,12 @@ export function RadioField({
       aria-invalid={error ? true : undefined}
       aria-required={props.required ? true : undefined}
     >
-      <legend className="text-foreground text-base font-medium">
+      <legend className="text-foreground text-base leading-snug font-medium">
         {props.label}
-          {props.required ? (
-            <span className="text-muted-foreground font-normal"> {a("required")}</span>
-          ) : (
-            <span className="text-muted-foreground font-normal"> {a("optional")}</span>
-          )}
+        {"\u00A0"}
+        <span className="text-muted-foreground font-normal whitespace-nowrap">
+          {props.required ? a("required") : a("optional")}
+        </span>
       </legend>
       <div className="flex flex-wrap items-center gap-2">
         {props.explainKey ? <ExplainThis fieldId={props.explainKey} /> : null}

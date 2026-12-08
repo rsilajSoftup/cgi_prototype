@@ -50,6 +50,7 @@ export function InsuranceStep() {
           name="insuranceType"
           label={a("insuranceType")}
           required
+          hintSpacer
           options={insuranceTypeOptions(locale)}
           explainKey="insuranceType"
         />
